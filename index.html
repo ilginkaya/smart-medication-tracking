@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Akıllı İlaç Takip Sistemi</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- TOP NAV -->
+<header class="topnav">
+  <div class="brand">
+    <div class="brand-mark">💊</div>
+    <div class="brand-text">
+      <div class="brand-title">Akıllı İlaç Takip Sistemi</div>
+      <div class="brand-sub">Canlı Klinik İzleme</div>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <a class="tab active" href="#">Anasayfa</a>
+    <a class="tab" href="#">İlaç</a>
+    <a class="tab" href="#">Sıcaklık</a>
+    <a class="tab" href="#">Bildirimler</a>
+  </nav>
+
+  <div class="right">
+    <div class="live"><span class="dot"></span> Canlı</div>
+    <div class="clock" id="clock">--:--:--</div>
+  </div>
+</header>
+
+<!-- CONTENT -->
+<main class="wrap">
+
+  <!-- STATUS BAR -->
+  <section class="statusline ok" id="statusLine">
+    ⏳ Veriler yükleniyor...
+  </section>
+
+  <!-- META -->
+  <section class="meta">
+    <div class="meta-left">
+      <span class="chip">Hasta: <b>patient_001</b></span>
+      <span class="chip">Son Güncelleme: <b id="lastSource">ESP8266</b></span>
+    </div>
+    <div class="meta-right">
+      <span class="chip ghost">Veri Kaynağı: <b>Blynk + ThingSpeak</b></span>
+    </div>
+  </section>
+
+  <!-- KPI CARDS -->
+  <section class="grid kpis">
+
+    <!-- İLAÇ DURUMU (TEK VE GERÇEK KAYNAK) -->
+    <div class="card kpi">
+      <div class="kpi-top">
+        <span class="kpi-label">İlaç Durumu</span>
+        <span class="pill danger" id="drugPill">ALINMADI</span>
+      </div>
+      <div class="kpi-value danger" id="drugStatus">--</div>
+      <div class="kpi-sub">
+        Son kayıt: <span id="lastDrugTime">--:--</span>
+      </div>
+    </div>
+
+    <!-- GECİKME -->
+    <div class="card kpi">
+      <div class="kpi-top">
+        <span class="kpi-label">Gecikme</span>
+        <span class="pill warn">DELAY</span>
+      </div>
+      <div class="kpi-value warn" id="delayValue">-- dk</div>
+      <div class="kpi-sub">Uyarı eşiği: 3 dk</div>
+    </div>
+
+    <!-- SICAKLIK -->
+    <div class="card kpi">
+      <div class="kpi-top">
+        <span class="kpi-label">Ortam Sıcaklığı</span>
+        <span class="pill cool">°C</span>
+      </div>
+      <div class="kpi-value" id="tempValue">-- °C</div>
+      <div class="kpi-sub">Min: 15 · Max: 30</div>
+    </div>
+
+  </section>
+
+  <!-- ALARM + WEEK -->
+  <section class="grid two">
+
+    <!-- AI RISK -->
+    <div class="card alarm">
+      <div class="card-title">
+        <span>🤖 AI Risk Durumu</span>
+        <span class="pill ok" id="aiRiskPill">AI</span>
+      </div>
+      <div class="alarm-body">
+        <div class="alarm-big ok" id="aiRiskText">NORMAL</div>
+        <div class="alarm-sub">Yapay zekâ analizi</div>
+        <div class="alarm-legend">NORMAL · WARNING</div>
+      </div>
+    </div>
+
+    <!-- WEEK -->
+    <div class="card week">
+      <div class="card-title">📅 Son 7 Gün İlaç Takibi</div>
+      <div class="week-row" id="weekRow"></div>
+
+      <div class="legend">
+        <span><i class="box taken"></i> Alındı</span>
+        <span><i class="box missed"></i> Alınmadı</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CHARTS -->
+  <section class="card charts">
+    <div class="card-title">📈 Son 7 Gün Grafikler</div>
+    <div class="grid charts-grid">
+
+      <div class="chartbox">
+        <div class="charthead">
+          <span>🌡️ Sıcaklık (Günlük Ortalama)</span>
+          <span class="hint">°C</span>
+        </div>
+        <canvas id="tempChart"></canvas>
+      </div>
+
+      <div class="chartbox">
+        <div class="charthead">
+          <span>💊 İlaç Alım Durumu (0/1)</span>
+          <span class="hint">binary</span>
+        </div>
+        <canvas id="drugChart"></canvas>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
